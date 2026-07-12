@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #102033;
+  background:
+    linear-gradient(135deg, rgba(248, 255, 252, 0.96) 0%, rgba(238, 247, 255, 0.96) 50%, rgba(255, 248, 236, 0.96) 100%);
+  min-height: 100vh;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.dark body {
+  color: #e7edf5;
+  background: linear-gradient(135deg, #0b1220 0%, #0f1b2d 50%, #0c1420 100%);
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/70 bg-white/85 shadow-glow backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80;
+  }
+
+  .campus-card {
+    @apply border border-slate-100 bg-white/90 shadow-sm transition duration-200 dark:border-slate-700/60 dark:bg-slate-800/90;
+  }
+
+  .campus-card:hover {
+    @apply shadow-lg;
+  }
+
+  .campus-input {
+    @apply w-full rounded-lg border border-slate-200 bg-white/90 px-3 py-2 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-teal-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:ring-teal-900;
+  }
+
+  .campus-button {
+    @apply rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:opacity-50;
+  }
+
+  .campus-button-secondary {
+    @apply rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200;
+  }
+}
+
+input,
+select,
+textarea {
+  border-color: #dbe4ee;
+}
+
+button {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Neither fee-voucher printing nor exam-result printing happens inside this
+   app's own page anymore - see client/src/utils/voucherPrintDocument.jsx
+   and client/src/utils/resultPrintDocument.jsx. Both open a fully
+   standalone browser tab (its own <html>/<style>), which sidesteps the
+   mobile "blank page" printing bug entirely instead of trying to patch
+   around it here with an in-page @media print / #root-hiding trick. */

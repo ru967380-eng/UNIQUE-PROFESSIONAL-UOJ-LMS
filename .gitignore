@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment files with real secrets (keep .env.example files)
+server/.env
+client/.env
+client/.env.development
+client/.env.production
+client/.env.local
+*.env.local
+
+# Build output
+client/dist/
+
+# Uploads (user-generated content, not part of the source)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS/editor junk
+.DS_Store
+.vscode/
